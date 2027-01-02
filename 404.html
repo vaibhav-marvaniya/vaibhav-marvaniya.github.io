@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Page not found | Vaibhav Marvaniya</title>
+</head>
+<body>
+  <p>Page not found. <a href="https://vaibhav.marvaniya.workers.dev/">Visit the portfolio</a> or <a href="https://vaibhav.marvaniya.workers.dev/vaibhav-resume.pdf">open the resume (PDF)</a>.</p>
+  <script>
+    const path = location.pathname;
+    const match = /^\/(index|about|contact|experience|privacy|projects|skills)(?:\.html)?\/?$/.exec(path);
+    const home = 'https://vaibhav.marvaniya.workers.dev/';
+    if (match || path === '/' || path === '/vaibhav-resume.pdf' || path === '/vaibhav-resume.pdf/') {
+      const file = match ? (match[1] === 'index' ? '' : match[1] + '.html') : path.slice(1).replace(/\/$/, '');
+      const link = document.querySelector('a');
+      link.href = home + file;
+      link.textContent = 'Continue to the new site';
+      location.replace(link.href);
+    }
+  </script>
+</body>
+</html>
